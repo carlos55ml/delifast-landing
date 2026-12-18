@@ -1,0 +1,21 @@
+# build
+dist/
+.astro/
+
+# dependencias
+node_modules/
+
+# logs
+npm-debug.log*
+
+# entorno
+.env
+.env.*
+
+# netlify
+.netlify/
+
+# sistema
+.DS_Store
+.vscode/
+.idea/

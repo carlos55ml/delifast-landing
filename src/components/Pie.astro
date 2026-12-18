@@ -1,0 +1,21 @@
+---
+import Logo from "./Logo.astro";
+const anio = new Date().getFullYear();
+---
+
+<footer class="bg-neutro-texto text-white/70">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
+    <div class="space-y-3">
+      <Logo variante="blanco" class="h-7 w-auto" />
+      <p class="max-w-sm text-sm">Tu comida, más rápido. Pedidos de comida rápida para negocios locales.</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <li><a href="/#contacto" class="hover:text-white">Contacto</a></li>
+      <li><a href="/privacidad" class="hover:text-white">Privacidad</a></li>
+      <li><a href="https://carlosmoran.dev" class="hover:text-white" rel="noopener">carlosmoran.dev</a></li>
+    </ul>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-6xl px-5 py-5 text-xs sm:px-8">© {anio} DeliFast · Carlos Morán</p>
+  </div>
+</footer>

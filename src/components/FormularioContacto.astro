@@ -1,0 +1,120 @@
+---
+/**
+ * Formulario de contacto con Netlify Forms (mismos campos que el de carlosmoran.dev).
+ * Se envía por fetch para mostrar el aviso sin salir de la página; sin JavaScript
+ * se envía de forma normal y Netlify muestra su página de confirmación.
+ */
+const campo =
+  "w-full rounded-xl border border-neutro-borde bg-white px-4 py-3 text-[0.9375rem] text-neutro-texto placeholder:text-neutro-texto-secundario/70 transition focus:border-marca-rojo focus:outline-none focus:ring-4 focus:ring-marca-rojo/10";
+const etiqueta = "mb-1.5 block text-sm font-medium text-neutro-texto";
+---
+
+<form
+  name="contacto"
+  method="POST"
+  action="/?enviado=1#contacto"
+  data-netlify="true"
+  netlify-honeypot="campo-trampa"
+  class="space-y-5"
+  id="formulario-contacto"
+>
+  <input type="hidden" name="form-name" value="contacto" />
+  <p class="hidden" aria-hidden="true">
+    <label>No rellenes este campo: <input name="campo-trampa" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="nombre" class={etiqueta}>Nombre</label>
+      <input id="nombre" name="nombre" type="text" required autocomplete="name" placeholder="Tu nombre" class={campo} />
+    </div>
+    <div>
+      <label for="email" class={etiqueta}>Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com" class={campo} />
+    </div>
+  </div>
+
+  <div>
+    <label for="negocio" class={etiqueta}>
+      Negocio <span class="font-normal text-neutro-texto-secundario">(opcional)</span>
+    </label>
+    <input id="negocio" name="negocio" type="text" autocomplete="organization" placeholder="Nombre y localidad de tu local" class={campo} />
+  </div>
+
+  <div>
+    <label for="mensaje" class={etiqueta}>Mensaje</label>
+    <textarea
+      id="mensaje"
+      name="mensaje"
+      rows="5"
+      required
+      placeholder="Cuéntanos qué necesitas: cuántos pedidos tenéis, si hacéis reparto propio…"
+      class={`${campo} resize-y`}
+    ></textarea>
+  </div>
+
+  <label class="flex items-start gap-3 text-sm text-neutro-texto-secundario">
+    <input
+      type="checkbox"
+      name="privacidad"
+      value="aceptada"
+      required
+      class="mt-0.5 size-4 shrink-0 accent-marca-rojo"
+    />
+    <span>
+      He leído y acepto la <a href="/privacidad" class="font-medium text-marca-rojo underline-offset-2 hover:underline">política de privacidad</a>.
+    </span>
+  </label>
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button
+      type="submit"
+      class="degradado-marca inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-white shadow-tarjeta transition hover:brightness-105 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+    >
+      <span data-texto-boton>Enviar mensaje →</span>
+    </button>
+    <p data-aviso="ok" class="hidden rounded-lg bg-estado-exito-fondo px-4 py-2.5 text-sm font-medium text-estado-exito-texto" role="status">
+      ✓ ¡Mensaje enviado! Te responderé pronto.
+    </p>
+    <p data-aviso="error" class="hidden rounded-lg bg-marca-rojo-claro px-4 py-2.5 text-sm font-medium text-marca-rojo" role="alert">
+      No se ha podido enviar. Prueba otra vez en un momento.
+    </p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#formulario-contacto");
+  if (form) {
+    const ok = form.querySelector<HTMLElement>('[data-aviso="ok"]')!;
+    const error = form.querySelector<HTMLElement>('[data-aviso="error"]')!;
+    const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const textoBoton = form.querySelector<HTMLElement>("[data-texto-boton]")!;
+
+    // Envío sin JavaScript: Netlify redirige a /?enviado=1
+    if (new URLSearchParams(location.search).has("enviado")) ok.classList.remove("hidden");
+
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      ok.classList.add("hidden");
+      error.classList.add("hidden");
+      boton.disabled = true;
+      textoBoton.textContent = "Enviando…";
+      try {
+        const datos = new FormData(form);
+        const respuesta = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(datos as unknown as Record<string, string>).toString(),
+        });
+        if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+        form.reset();
+        ok.classList.remove("hidden");
+      } catch {
+        error.classList.remove("hidden");
+      } finally {
+        boton.disabled = false;
+        textoBoton.textContent = "Enviar mensaje →";
+      }
+    });
+  }
+</script>

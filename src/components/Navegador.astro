@@ -1,0 +1,43 @@
+---
+/** Marco de ventana de navegador para mostrar una captura del panel web. */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  url?: string;
+  class?: string;
+  cargaInmediata?: boolean;
+}
+const { src, alt, url = "panel.delifast.es", class: clase, cargaInmediata = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    "overflow-hidden rounded-2xl border border-neutro-borde bg-white shadow-dispositivo",
+    clase,
+  ]}
+>
+  <div class="flex items-center gap-3 border-b border-neutro-borde bg-neutro-gris px-4 py-2.5">
+    <div class="flex gap-1.5" aria-hidden="true">
+      <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+      <span class="size-3 rounded-full bg-[#febc2e]"></span>
+      <span class="size-3 rounded-full bg-[#28c840]"></span>
+    </div>
+    <div
+      class="mx-auto w-full max-w-xs truncate rounded-md bg-white px-3 py-1 text-center text-xs text-neutro-texto-secundario"
+    >
+      {url}
+    </div>
+    <div class="w-10" aria-hidden="true"></div>
+  </div>
+  <Image
+    src={src}
+    alt={alt}
+    widths={[720, 1080, 1440, 2160]}
+    sizes="(min-width: 1280px) 1080px, 95vw"
+    loading={cargaInmediata ? "eager" : "lazy"}
+    class="block h-auto w-full"
+  />
+</div>

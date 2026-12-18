@@ -1,0 +1,232 @@
+---
+import Base from "../layouts/Base.astro";
+import Telefono from "../components/Telefono.astro";
+import Navegador from "../components/Navegador.astro";
+import FormularioContacto from "../components/FormularioContacto.astro";
+
+import appInicio from "../assets/capturas/app-inicio.png";
+import appRestaurante from "../assets/capturas/app-restaurante.png";
+import appSeguimiento from "../assets/capturas/app-seguimiento.png";
+import webNegocio from "../assets/capturas/web-negocio-pedidos.png";
+import webRepartidor from "../assets/capturas/web-repartidor.png";
+
+const piezas = [
+  {
+    titulo: "App para tus clientes",
+    plataforma: "Android e iOS",
+    texto: "Buscan tu local, ven la carta, piden en un par de toques y siguen el pedido hasta su puerta.",
+    puntos: ["Carta por categorías con fotos y precios", "Carrito con nota para la cocina", "Seguimiento del pedido en directo"],
+    icono: "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 15h2",
+  },
+  {
+    titulo: "Panel para tu negocio",
+    plataforma: "Web, en cualquier ordenador o tablet",
+    texto: "Un tablero con columnas por estado para que la cocina sepa siempre qué va primero.",
+    puntos: ["Acepta, prepara y asigna repartidor", "Carta, equipo y horarios", "Estadísticas e histórico de pedidos"],
+    icono: "M4 5h16v11H4zM2 19h20M9 16v3m6-3v3",
+  },
+  {
+    titulo: "Vista para tus repartidores",
+    plataforma: "Web móvil, sin instalar nada",
+    texto: "Cada repartidor ve solo los pedidos que le asignas, con la dirección y lo que tiene que cobrar.",
+    puntos: ["Pedidos asignados en orden de llegada", "Confirmar entrega y cobro", "Avisar de incidencias al momento"],
+    icono: "M5 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm10 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM9 17h6m-9-4 3-6h4l2 4h3l2 4",
+  },
+];
+
+const estados = [
+  { nombre: "Recibido", clase: "bg-neutro-gris text-neutro-texto-secundario", punto: "bg-neutro-texto-secundario", texto: "Llega el pedido desde la app o lo creas tú si te llaman por teléfono." },
+  { nombre: "Preparando", clase: "bg-estado-aviso-fondo text-estado-aviso-texto", punto: "bg-[#f2a900]", texto: "Lo aceptas y la cocina se pone con él." },
+  { nombre: "Listo", clase: "bg-estado-listo-fondo text-estado-listo-texto", punto: "bg-[#2563eb]", texto: "Eliges qué repartidor lo lleva." },
+  { nombre: "En reparto", clase: "bg-marca-rojo-claro text-marca-naranja-texto", punto: "bg-marca-naranja", texto: "El cliente ve que va de camino." },
+  { nombre: "Entregado", clase: "bg-estado-exito-fondo text-estado-exito-texto", punto: "bg-estado-exito", texto: "El repartidor confirma la entrega y el cobro." },
+];
+
+const ventajas = [
+  { titulo: "Pedidos por teléfono también", texto: "Los pedidos que entran por teléfono o en el mostrador van al mismo tablero, aunque el cliente no tenga cuenta." },
+  { titulo: "Cobras tú, como siempre", texto: "Efectivo o tarjeta con tus propios medios. DeliFast te muestra cuánto has hecho de cada forma." },
+  { titulo: "Histórico y exportación", texto: "Busca cualquier pedido por fecha, estado o cliente y descárgalo en CSV o Excel." },
+  { titulo: "Tu carta al día", texto: "Cambia precios, oculta un producto agotado o abre y cierra el local con un interruptor." },
+  { titulo: "Tu equipo, con su cuenta", texto: "El dueño da de alta a empleados y repartidores. Cada uno entra con su usuario." },
+  { titulo: "Incidencias controladas", texto: "Cliente ausente, falta un producto… quedan registradas para que nada se pierda." },
+];
+---
+
+<Base>
+  <!-- Portada -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[36rem] bg-[radial-gradient(ellipse_at_top,rgb(214_48_49/0.12),transparent_65%)]" aria-hidden="true"></div>
+    <div class="mx-auto grid max-w-6xl gap-14 px-5 pt-14 pb-20 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:pt-20 lg:pb-28">
+      <div>
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full bg-marca-rojo-claro px-3.5 py-1.5 text-sm font-medium text-marca-rojo">
+          <span class="size-1.5 rounded-full bg-marca-rojo"></span>
+          Para negocios de comida rápida
+        </p>
+        <h1 class="font-display text-[2.5rem] leading-[1.1] font-bold tracking-tight sm:text-5xl lg:text-[3.5rem]">
+          Todos tus pedidos, <span class="texto-degradado">en un solo tablero.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-neutro-texto-secundario">
+          DeliFast junta la app de tus clientes, la cocina y tus repartidores. Tú ves cada pedido de principio a fin, sin
+          papeles ni llamadas de más.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="#contacto" class="degradado-marca inline-flex items-center justify-center rounded-xl px-6 py-3.5 font-semibold text-white shadow-tarjeta transition hover:brightness-105">
+            Pide una demo
+          </a>
+          <a href="#capturas" class="inline-flex items-center justify-center rounded-xl border border-neutro-borde bg-white px-6 py-3.5 font-semibold text-neutro-texto transition hover:border-marca-rojo hover:text-marca-rojo">
+            Ver la app
+          </a>
+        </div>
+      </div>
+
+      <div class="relative pr-10 pb-24 sm:pr-16 lg:pr-0 lg:pb-20">
+        <Navegador src={webNegocio} alt="Tablero de pedidos del negocio con columnas Recibido, Preparando, Listo y En reparto" cargaInmediata class="lg:w-[112%]" />
+        <Telefono src={appInicio} alt="Pantalla de inicio de la app de DeliFast con categorías y restaurantes cercanos" cargaInmediata class="absolute right-0 bottom-0 w-[30%] max-w-48 lg:top-32 lg:right-auto lg:bottom-auto lg:-left-14 lg:w-[24%]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Las tres piezas -->
+  <section id="funciones" class="border-y border-neutro-borde bg-white">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+      <div class="max-w-2xl">
+        <p class="font-display text-sm font-semibold tracking-wide text-marca-rojo uppercase">Funciones</p>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Una plataforma, tres pantallas</h2>
+        <p class="mt-4 text-lg text-neutro-texto-secundario">Cada persona ve lo que necesita y nada más.</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          piezas.map((p) => (
+            <article class="rounded-2xl border border-neutro-borde bg-neutro-fondo p-7 transition hover:-translate-y-0.5 hover:shadow-tarjeta">
+              <div class="degradado-marca flex size-12 items-center justify-center rounded-xl text-white">
+                <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={p.icono} />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold">{p.titulo}</h3>
+              <p class="mt-1 text-sm font-medium text-marca-naranja-texto">{p.plataforma}</p>
+              <p class="mt-3 text-neutro-texto-secundario">{p.texto}</p>
+              <ul class="mt-5 space-y-2 text-[0.9375rem]">
+                {p.puntos.map((punto) => (
+                  <li class="flex gap-2.5">
+                    <svg viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-estado-exito" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
+                    </svg>
+                    {punto}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Capturas -->
+  <section id="capturas" class="overflow-hidden">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="font-display text-sm font-semibold tracking-wide text-marca-rojo uppercase">Capturas</p>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Así lo ven tus clientes</h2>
+        <p class="mt-4 text-lg text-neutro-texto-secundario">De elegir local a recibir el pedido en casa, con tu negocio siempre a la vista.</p>
+      </div>
+
+      <div class="mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-2 pb-6 sm:justify-center sm:gap-10 sm:overflow-visible">
+        {
+          [
+            { src: appInicio, alt: "Inicio de la app: buscador, categorías y restaurantes cerca de ti", pie: "Encuentra locales cerca" },
+            { src: appRestaurante, alt: "Ficha de un restaurante con su carta por secciones", pie: "Pide desde la carta" },
+            { src: appSeguimiento, alt: "Seguimiento del pedido con mapa, hora estimada y estados", pie: "Sigue el pedido" },
+          ].map((c, i) => (
+            <figure class:list={["w-56 shrink-0 snap-center sm:w-60", i === 1 && "sm:-translate-y-6"]}>
+              <Telefono src={c.src} alt={c.alt} />
+              <figcaption class="mt-5 text-center font-display font-semibold">{c.pie}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="mt-20 grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
+        <div class="max-w-xl">
+          <h3 class="font-display text-2xl font-bold sm:text-3xl">Y así tus repartidores</h3>
+          <p class="mt-4 text-lg text-neutro-texto-secundario">
+            Abren DeliFast en el navegador del móvil y ven sus pedidos asignados, la dirección, el teléfono del cliente y
+            cuánto tienen que cobrar. Al entregar, lo marcan y tú lo ves al momento en el tablero.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2 text-sm font-medium">
+            <li class="rounded-full bg-marca-rojo-claro px-3 py-1.5 text-marca-naranja-texto">En reparto</li>
+            <li class="rounded-full bg-estado-exito-fondo px-3 py-1.5 text-estado-exito-texto">Entregado</li>
+            <li class="rounded-full bg-neutro-gris px-3 py-1.5 text-neutro-texto-secundario">Incidencias</li>
+          </ul>
+        </div>
+        <Telefono src={webRepartidor} alt="Lista de pedidos asignados a un repartidor" class="mx-auto w-60" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section id="como-funciona" class="border-y border-neutro-borde bg-white">
+    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+      <div class="max-w-2xl">
+        <p class="font-display text-sm font-semibold tracking-wide text-marca-rojo uppercase">Cómo funciona</p>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Cada pedido, paso a paso</h2>
+        <p class="mt-4 text-lg text-neutro-texto-secundario">Los mismos estados para la cocina, el repartidor y el cliente. Todos saben por dónde va.</p>
+      </div>
+      <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          estados.map((e, i) => (
+            <li class="relative rounded-2xl border border-neutro-borde bg-neutro-fondo p-5">
+              <span class="block font-display text-sm font-semibold text-neutro-texto-secundario">0{i + 1}</span>
+              <p class:list={["mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-medium", e.clase]}>
+                <span class:list={["size-1.5 rounded-full", e.punto]} />
+                {e.nombre}
+              </p>
+              <p class="mt-3 text-[0.9375rem] text-neutro-texto-secundario">{e.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Ventajas -->
+  <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Pensado para el día a día de tu local</h2>
+    </div>
+    <div class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        ventajas.map((v) => (
+          <div class="border-l-2 border-marca-rojo/30 pl-5">
+            <h3 class="font-display text-lg font-semibold">{v.titulo}</h3>
+            <p class="mt-2 text-neutro-texto-secundario">{v.texto}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="px-5 pb-24 sm:px-8">
+    <div class="mx-auto grid max-w-6xl overflow-hidden rounded-3xl bg-white shadow-tarjeta ring-1 ring-neutro-borde lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="degradado-marca relative p-8 text-white sm:p-12">
+        <h2 class="font-display text-3xl font-bold sm:text-4xl">¿Hablamos?</h2>
+        <p class="mt-4 text-lg text-white/90">
+          Cuéntanos cómo trabajáis y te enseño DeliFast con tu propia carta. Sin compromiso.
+        </p>
+        <ul class="mt-8 space-y-3 text-white/90">
+          <li class="flex gap-3"><span aria-hidden="true">→</span>Te contesto personalmente, sin bots.</li>
+          <li class="flex gap-3"><span aria-hidden="true">→</span>Doy de alta tu local y tu carta.</li>
+          <li class="flex gap-3"><span aria-hidden="true">→</span>Tus clientes piden desde la app.</li>
+        </ul>
+        <svg viewBox="0 0 32 30" class="pointer-events-none absolute right-8 bottom-8 hidden w-24 text-white/15 lg:block" fill="currentColor" aria-hidden="true">
+          <rect x="9.6" y="0" width="21.6" height="6" rx="3" /><rect y="12" width="31.2" height="6" rx="3" /><rect x="14.4" y="24" width="16.8" height="6" rx="3" />
+        </svg>
+      </div>
+      <div class="p-8 sm:p-12">
+        <FormularioContacto />
+      </div>
+    </div>
+  </section>
+</Base>

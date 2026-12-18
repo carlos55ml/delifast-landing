@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+
+// TODO (Carlos): completar con tus datos de autónomo antes de publicar.
+const responsable = {
+  nombre: "Carlos Morán",
+  nif: "[NIF pendiente]",
+  domicilio: "[Domicilio pendiente]",
+  email: "[correo de contacto pendiente]",
+};
+---
+
+<Base titulo="Política de privacidad · DeliFast" descripcion="Cómo trata DeliFast los datos que envías desde el formulario de contacto.">
+  <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-20">
+    <h1 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Política de privacidad</h1>
+    <p class="mt-3 text-sm text-neutro-texto-secundario">Esta política se aplica a la web delifast.es y a su formulario de contacto.</p>
+
+    <div class="mt-10 space-y-8 leading-relaxed text-neutro-texto-secundario [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-neutro-texto">
+      <section>
+        <h2>Responsable</h2>
+        <p>
+          {responsable.nombre} · NIF {responsable.nif} · {responsable.domicilio} · {responsable.email}
+        </p>
+      </section>
+      <section>
+        <h2>Qué datos tratamos y para qué</h2>
+        <p>
+          Los que escribes en el formulario de contacto (nombre, email, negocio y mensaje), solo para responderte y, si
+          te interesa, preparar una demostración de DeliFast.
+        </p>
+      </section>
+      <section>
+        <h2>Base legal</h2>
+        <p>Tu consentimiento, que das al marcar la casilla antes de enviar el formulario.</p>
+      </section>
+      <section>
+        <h2>Cuánto tiempo los guardamos</h2>
+        <p>Mientras dure la conversación contigo y, como máximo, un año desde tu último mensaje, salvo que nos pidas borrarlos antes.</p>
+      </section>
+      <section>
+        <h2>Quién más los ve</h2>
+        <p>
+          Nadie más, salvo el proveedor de alojamiento de la web (Netlify, Inc.), que recibe los envíos del formulario
+          como encargado del tratamiento. Netlify puede tratar datos fuera del Espacio Económico Europeo con las
+          garantías del Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.
+        </p>
+      </section>
+      <section>
+        <h2>Tus derechos</h2>
+        <p>
+          Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo a
+          {" "}{responsable.email}. Si crees que no los hemos tratado bien, puedes reclamar ante la Agencia Española de
+          Protección de Datos (aepd.es).
+        </p>
+      </section>
+      <section>
+        <h2>Cookies</h2>
+        <p>Esta web no usa cookies de análisis ni de publicidad, y las fuentes se sirven desde el propio dominio.</p>
+      </section>
+    </div>
+  </article>
+</Base>
