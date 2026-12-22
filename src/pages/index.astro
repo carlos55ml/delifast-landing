@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Telefono from "../components/Telefono.astro";
 import Navegador from "../components/Navegador.astro";
 import FormularioContacto from "../components/FormularioContacto.astro";
+import TicketsImpresion from "../components/TicketsImpresion.astro";
 
 import appInicio from "../assets/capturas/app-inicio.png";
 import appRestaurante from "../assets/capturas/app-restaurante.png";
@@ -22,7 +23,7 @@ const piezas = [
     titulo: "Panel para tu negocio",
     plataforma: "Web, en cualquier ordenador o tablet",
     texto: "Un tablero con columnas por estado para que la cocina sepa siempre qué va primero.",
-    puntos: ["Acepta, prepara y asigna repartidor", "Carta, equipo y horarios", "Estadísticas e histórico de pedidos"],
+    puntos: ["Acepta, prepara y asigna repartidor", "Imprime los tickets en caja y cocina", "Carta, equipo y horarios", "Estadísticas e histórico de pedidos"],
     icono: "M4 5h16v11H4zM2 19h20M9 16v3m6-3v3",
   },
   {
@@ -36,7 +37,7 @@ const piezas = [
 
 const estados = [
   { nombre: "Recibido", clase: "bg-neutro-gris text-neutro-texto-secundario", punto: "bg-neutro-texto-secundario", texto: "Llega el pedido desde la app o lo creas tú si te llaman por teléfono." },
-  { nombre: "Preparando", clase: "bg-estado-aviso-fondo text-estado-aviso-texto", punto: "bg-[#f2a900]", texto: "Lo aceptas y la cocina se pone con él." },
+  { nombre: "Preparando", clase: "bg-estado-aviso-fondo text-estado-aviso-texto", punto: "bg-[#f2a900]", texto: "Lo aceptas, sale el ticket y la cocina se pone con él." },
   { nombre: "Listo", clase: "bg-estado-listo-fondo text-estado-listo-texto", punto: "bg-[#2563eb]", texto: "Eliges qué repartidor lo lleva." },
   { nombre: "En reparto", clase: "bg-marca-rojo-claro text-marca-naranja-texto", punto: "bg-marca-naranja", texto: "El cliente ve que va de camino." },
   { nombre: "Entregado", clase: "bg-estado-exito-fondo text-estado-exito-texto", punto: "bg-estado-exito", texto: "El repartidor confirma la entrega y el cobro." },
@@ -67,7 +68,7 @@ const ventajas = [
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-neutro-texto-secundario">
           DeliFast junta la app de tus clientes, la cocina y tus repartidores. Tú ves cada pedido de principio a fin, sin
-          papeles ni llamadas de más.
+          comandas a mano ni llamadas de más.
         </p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <a href="#contacto" class="degradado-marca inline-flex items-center justify-center rounded-xl px-6 py-3.5 font-semibold text-white shadow-tarjeta transition hover:brightness-105">
@@ -165,8 +166,44 @@ const ventajas = [
     </div>
   </section>
 
+  <!-- Impresión de tickets -->
+  <section id="impresion" class="border-t border-neutro-borde bg-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-20 lg:py-24">
+      <div>
+        <p class="font-display text-sm font-semibold tracking-wide text-marca-rojo uppercase">Tickets</p>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">El ticket sale solo al aceptar el pedido</h2>
+        <p class="mt-4 text-lg text-neutro-texto-secundario">
+          Nada de copiar comandas a mano. En cuanto aceptas un pedido, o creas uno que te han hecho por teléfono, cada
+          impresora saca su ticket.
+        </p>
+        <ul class="mt-8 space-y-5">
+          <li>
+            <h3 class="font-display text-lg font-semibold">Completo para el mostrador</h3>
+            <p class="mt-1 text-neutro-texto-secundario">Cliente, dirección, teléfono, productos con precios, total y forma de pago.</p>
+          </li>
+          <li>
+            <h3 class="font-display text-lg font-semibold">Solo lo suyo para la cocina</h3>
+            <p class="mt-1 text-neutro-texto-secundario">Las categorías que le asignes, en letra grande, sin precios y con la nota bien visible.</p>
+          </li>
+          <li>
+            <h3 class="font-display text-lg font-semibold">Con la hora de entrega</h3>
+            <p class="mt-1 text-neutro-texto-secundario">Cada ticket lleva junto al número la hora aproximada a la que tiene que salir el pedido.</p>
+          </li>
+        </ul>
+        <p class="mt-8 text-[0.9375rem] text-neutro-texto-secundario">
+          Funciona con impresoras de tickets USB o de red. Instalas <strong class="font-semibold text-neutro-texto">DeliFast Print</strong>{" "}
+          en el ordenador del local (Windows o Linux), lo vinculas con un código y configuras todo desde el panel. Si hace
+          falta, reimprimes desde el pedido.
+        </p>
+      </div>
+      <div class="rounded-3xl bg-neutro-gris px-3 py-10 sm:px-10 sm:py-12">
+        <TicketsImpresion />
+      </div>
+    </div>
+  </section>
+
   <!-- Cómo funciona -->
-  <section id="como-funciona" class="border-y border-neutro-borde bg-white">
+  <section id="como-funciona" class="border-y border-neutro-borde">
     <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
       <div class="max-w-2xl">
         <p class="font-display text-sm font-semibold tracking-wide text-marca-rojo uppercase">Cómo funciona</p>
@@ -176,7 +213,7 @@ const ventajas = [
       <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {
           estados.map((e, i) => (
-            <li class="relative rounded-2xl border border-neutro-borde bg-neutro-fondo p-5">
+            <li class="relative rounded-2xl border border-neutro-borde bg-white p-5">
               <span class="block font-display text-sm font-semibold text-neutro-texto-secundario">0{i + 1}</span>
               <p class:list={["mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-medium", e.clase]}>
                 <span class:list={["size-1.5 rounded-full", e.punto]} />
@@ -191,7 +228,7 @@ const ventajas = [
   </section>
 
   <!-- Ventajas -->
-  <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+  <section class="mb-24 border-b border-neutro-borde bg-white"><div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
     <div class="max-w-2xl">
       <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Pensado para el día a día de tu local</h2>
     </div>
@@ -205,7 +242,7 @@ const ventajas = [
         ))
       }
     </div>
-  </section>
+  </div></section>
 
   <!-- Contacto -->
   <section id="contacto" class="px-5 pb-24 sm:px-8">
