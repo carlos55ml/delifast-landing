@@ -1,61 +1,245 @@
 ---
 import Base from "../layouts/Base.astro";
 
-// TODO (Carlos): completar con tus datos de autónomo antes de publicar.
+// TODO (Carlos): completar nombre completo, NIF y domicilio tras el alta de autónomo.
 const responsable = {
-  nombre: "Carlos Morán",
+  nombre: "Carlos Morán ---",
   nif: "---",
   domicilio: "---",
-  email: "contact@carlosmoran.dev",
+  email: "soporte@delifast.es",
 };
+const actualizada = "30 de diciembre de 2026";
 ---
 
-<Base titulo="Política de privacidad · DeliFast" descripcion="Cómo trata DeliFast los datos que envías desde el formulario de contacto.">
+<Base
+  titulo="Política de privacidad · DeliFast"
+  descripcion="Cómo trata DeliFast los datos personales en su web, su app, el panel para negocios y repartidores y DeliFast Print."
+>
   <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-20">
     <h1 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Política de privacidad</h1>
-    <p class="mt-3 text-sm text-neutro-texto-secundario">Esta política se aplica a la web delifast.es y a su formulario de contacto.</p>
+    <p class="mt-3 text-sm text-neutro-texto-secundario">Última actualización: {actualizada}.</p>
 
-    <div class="mt-10 space-y-8 leading-relaxed text-neutro-texto-secundario [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-neutro-texto">
+    <div
+      class="mt-10 space-y-10 leading-relaxed text-neutro-texto-secundario [&_a]:font-medium [&_a]:text-marca-rojo [&_a]:underline-offset-2 hover:[&_a]:underline [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-neutro-texto [&_h3]:mt-5 [&_h3]:mb-1 [&_h3]:font-semibold [&_h3]:text-neutro-texto [&_li]:mt-1.5 [&_p+p]:mt-3 [&_strong]:text-neutro-texto [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5"
+    >
       <section>
-        <h2>Responsable</h2>
         <p>
-          {responsable.nombre} · NIF {responsable.nif} · {responsable.domicilio} · {responsable.email}
+          Esta política explica cómo se tratan los datos personales en todos los servicios de DeliFast: la web
+          delifast.es, la app DeliFast, el panel web app.delifast.es para negocios y repartidores, y el programa
+          DeliFast Print.
         </p>
       </section>
+
       <section>
-        <h2>Qué datos tratamos y para qué</h2>
+        <h2>1. Quién es el responsable</h2>
         <p>
-          Los que escribes en el formulario de contacto (nombre, email, negocio y mensaje), solo para responderte y, si
-          te interesa, preparar una demostración de DeliFast.
+          {responsable.nombre}, autónomo, NIF {responsable.nif}, con domicilio en {responsable.domicilio}, es el
+          titular de DeliFast. Para cualquier cuestión de privacidad puedes escribir a
+          <a href={`mailto:${responsable.email}`}>{responsable.email}</a>.
+        </p>
+        <p>
+          DeliFast es una plataforma: los restaurantes y otros negocios («negocios») la usan para recibir y gestionar
+          pedidos. Por eso hay datos de los que es responsable DeliFast y otros de los que es responsable cada negocio:
+        </p>
+        <ul>
+          <li>
+            <strong>DeliFast es responsable</strong> de las cuentas de clientes de la app, de las cuentas de los dueños
+            de negocio, del funcionamiento y la seguridad de la plataforma y de los mensajes del formulario de contacto.
+          </li>
+          <li>
+            <strong>Cada negocio es responsable</strong> de los pedidos que recibe para prepararlos y entregarlos, de
+            los pedidos que registra él mismo (por teléfono o en el mostrador) y de los datos de sus empleados y
+            repartidores. En esos casos DeliFast solo los trata por cuenta del negocio, como encargado del tratamiento,
+            con un contrato que lo regula. Si tus datos están en DeliFast por uno de estos motivos, puedes dirigirte al
+            negocio o a nosotros y lo trasladaremos.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Qué datos tratamos, para qué y con qué base legal</h2>
+
+        <h3>Si usas la app como cliente</h3>
+        <ul>
+          <li>
+            Datos de la cuenta: nombre, correo, contraseña (se guarda cifrada y nadie puede leerla) y, si lo das,
+            teléfono. Sirven para crear y mantener tu cuenta.
+          </li>
+          <li>
+            Direcciones de entrega: alias, calle, código postal, localidad, indicaciones y, si las hay, coordenadas.
+            Sirven para que el pedido llegue.
+          </li>
+          <li>
+            Pedidos: productos, cambios elegidos, nota, dirección y teléfono de entrega, método de pago indicado,
+            importes y estados con su hora. Sirven para gestionar el pedido y para que veas tu historial.
+          </li>
+          <li>Incidencias: tipo y descripción de lo que nos cuentes sobre un pedido, y la respuesta del negocio.</li>
+          <li>Base legal: la ejecución del contrato de uso de la app que aceptas al registrarte (art. 6.1.b RGPD).</li>
+        </ul>
+        <p>
+          La app no usa la ubicación del móvil, ni tus contactos, ni la cámara, ni herramientas de publicidad o
+          analítica.
+        </p>
+
+        <h3>Si haces un pedido por teléfono o en el mostrador sin tener cuenta</h3>
+        <p>
+          El negocio registra tu nombre, dirección y teléfono para preparar y entregar el pedido. El responsable es el
+          negocio; DeliFast solo lo guarda por su cuenta.
+        </p>
+
+        <h3>Si eres dueño de un negocio</h3>
+        <p>
+          Nombre, correo y teléfono, datos del negocio (nombre, dirección, teléfono, logo, carta, horarios) y los datos
+          de actividad necesarios para calcular la comisión. Base legal: el contrato con DeliFast y las obligaciones
+          fiscales que se derivan de él (art. 6.1.b y 6.1.c RGPD).
+        </p>
+
+        <h3>Si eres empleado o repartidor de un negocio</h3>
+        <p>
+          Tu nombre, correo y teléfono, que introduce el dueño al invitarte, y lo que haces en el panel: cambios de
+          estado de pedidos, disponibilidad, entregas y forma de cobro. El responsable es el negocio para el que
+          trabajas.
+        </p>
+
+        <h3>Si un negocio usa DeliFast Print</h3>
+        <p>
+          El nombre del equipo, su sistema operativo, la versión del programa, las impresoras configuradas (nombre,
+          dirección IP y puerto en la red local), quién lo vinculó y la última conexión. Los tickets impresos contienen
+          los datos del pedido y se quedan en el negocio.
+        </p>
+
+        <h3>Si nos escribes desde el formulario de delifast.es</h3>
+        <p>
+          Nombre, correo, negocio y mensaje, para responderte y, si te interesa, preparar una demostración. Base legal:
+          tu consentimiento, que puedes retirar cuando quieras.
+        </p>
+
+        <h3>En todos los servicios</h3>
+        <p>
+          Registros técnicos de acceso (dirección IP, fecha, petición) para mantener la seguridad y evitar abusos. Base
+          legal: nuestro interés legítimo en proteger el servicio (art. 6.1.f RGPD).
+        </p>
+        <p>No tomamos decisiones automatizadas con efectos jurídicos sobre ti ni elaboramos perfiles.</p>
+      </section>
+
+      <section>
+        <h2>3. Quién recibe tus datos</h2>
+        <ul>
+          <li>
+            <strong>El negocio al que pides y el repartidor que te asigna</strong>: ven tu nombre, dirección, teléfono,
+            el pedido y la nota, porque los necesitan para prepararlo y entregarlo. Al hacer el pedido, el negocio pasa
+            a ser también responsable de esos datos.
+          </li>
+          <li>
+            <strong>Proveedores que nos prestan servicios</strong>, con contrato de encargo y solo para eso: Supabase
+            (base de datos y cuentas), con los datos alojados en Irlanda; Railway (servidor de la API), en Ámsterdam
+            (Países Bajos); Vercel (panel web) y Netlify (web delifast.es y formulario), en EE. UU.; Resend (envío de
+            correos), y GitHub (descarga de DeliFast Print).
+          </li>
+          <li>
+            <strong>OpenStreetMap Foundation</strong>, en el Reino Unido, recibe la dirección IP del navegador del
+            repartidor al cargar el mapa. Si el repartidor pulsa «Cómo llegar», se abre Google Maps con la dirección de
+            entrega, bajo la política de Google.
+          </li>
+          <li><strong>Autoridades</strong>, solo cuando la ley lo exija.</li>
+        </ul>
+        <p>No vendemos tus datos ni los cedemos con fines publicitarios.</p>
+      </section>
+
+      <section>
+        <h2>4. Transferencias fuera del Espacio Económico Europeo</h2>
+        <p>
+          Algunos proveedores son empresas de EE. UU. Cuando tratan datos desde allí lo hacen con las garantías del
+          RGPD: el Marco de Privacidad de Datos UE-EE. UU. si están certificadas, o cláusulas contractuales tipo
+          aprobadas por la Comisión Europea. El Reino Unido cuenta con una decisión de adecuación de la Comisión.
         </p>
       </section>
+
       <section>
-        <h2>Base legal</h2>
-        <p>Tu consentimiento, que das al marcar la casilla antes de enviar el formulario.</p>
+        <h2>5. Cuánto tiempo los guardamos</h2>
+        <ul>
+          <li>Cuenta, direcciones y preferencias: mientras la cuenta exista.</li>
+          <li>
+            Pedidos: los datos de contacto (nombre, teléfono, dirección y nota) se anonimizan 12 meses después de la
+            entrega, salvo que haya una incidencia abierta; los importes y productos se conservan sin identificarte
+            para las estadísticas del negocio.
+          </li>
+          <li>
+            Datos de facturación con negocios: el plazo que marque la ley (normalmente 4 años a efectos fiscales y 6 a
+            efectos mercantiles).
+          </li>
+          <li>Formulario de contacto: hasta 12 meses desde tu último mensaje.</li>
+          <li>Registros técnicos: 90 días.</li>
+        </ul>
       </section>
-      <section>
-        <h2>Cuánto tiempo los guardamos</h2>
-        <p>Mientras dure la conversación contigo y, como máximo, un año desde tu último mensaje, salvo que nos pidas borrarlos antes.</p>
-      </section>
-      <section>
-        <h2>Quién más los ve</h2>
+
+      <section id="eliminar-cuenta">
+        <h2>6. Cómo eliminar tu cuenta</h2>
         <p>
-          Nadie más, salvo el proveedor de alojamiento de la web (Netlify, Inc.), que recibe los envíos del formulario
-          como encargado del tratamiento. Netlify puede tratar datos fuera del Espacio Económico Europeo con las
-          garantías del Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.
+          Puedes eliminar tu cuenta en <a href="https://app.delifast.es/eliminar-cuenta">app.delifast.es/eliminar-cuenta</a>,
+          iniciando sesión con tu correo y contraseña, sin necesidad de tener la app instalada. No es posible mientras
+          tengas un pedido en curso. Cuando confirmas con tu contraseña, borramos al momento tu cuenta, tus datos de
+          acceso y tus direcciones. No se puede deshacer.
+        </p>
+        <p>
+          Los pedidos que ya hiciste quedan en el negocio sin tu nombre, teléfono, dirección ni nota, y las incidencias
+          que abriste conservan su texto pero dejan de estar ligadas a ti; solo conservamos lo que la ley nos obligue a
+          guardar.
+        </p>
+        <p>
+          Si eres empleado o repartidor, puedes eliminar tu cuenta del mismo modo desde el panel web, siempre que no
+          tengas un reparto en curso; el dueño de tu negocio también puede eliminarla. Los repartos que hiciste se
+          conservan sin tu nombre. Si eres dueño de un negocio, escríbenos a
+          <a href={`mailto:${responsable.email}`}>{responsable.email}</a>, porque tu cuenta va ligada al contrato con
+          DeliFast.
         </p>
       </section>
+
       <section>
-        <h2>Tus derechos</h2>
+        <h2>7. Tus derechos</h2>
         <p>
-          Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo a
-          {" "}{responsable.email}. Si crees que no los hemos tratado bien, puedes reclamar ante la Agencia Española de
-          Protección de Datos (aepd.es).
+          Puedes pedir acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de tus
+          datos, y retirar tu consentimiento cuando sea la base legal. Escríbenos a
+          <a href={`mailto:${responsable.email}`}>{responsable.email}</a> desde el correo de tu cuenta; te
+          responderemos en un mes como máximo. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la
+          Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).
         </p>
       </section>
+
       <section>
-        <h2>Cookies</h2>
-        <p>Esta web no usa cookies de análisis ni de publicidad, y las fuentes se sirven desde el propio dominio.</p>
+        <h2>8. Seguridad</h2>
+        <p>
+          Toda la comunicación va cifrada (HTTPS). Las contraseñas se guardan cifradas. Cada persona solo ve los datos
+          que necesita según su papel: un negocio solo ve sus pedidos y un repartidor solo los que tiene asignados. Las
+          claves de los equipos con DeliFast Print se guardan cifradas y el negocio puede revocarlas.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Menores</h2>
+        <p>
+          Para crear una cuenta de cliente hay que tener al menos 14 años, la edad desde la que la ley española permite
+          consentir el tratamiento de los propios datos. Los empleados y repartidores deben tener al menos 16 años, y
+          los dueños de negocio, 18. No tratamos a sabiendas datos de personas por debajo de esas edades; si detectamos
+          una cuenta así, la eliminamos.
+        </p>
+      </section>
+
+      <section>
+        <h2>10. Cookies y almacenamiento local</h2>
+        <p>
+          Solo usamos cookies y almacenamiento local técnicos, necesarios para mantener la sesión iniciada y recordar
+          preferencias de la interfaz (por ejemplo, si la barra lateral está plegada). No usamos cookies de análisis ni
+          de publicidad. La web delifast.es sirve sus fuentes desde el propio dominio.
+        </p>
+      </section>
+
+      <section>
+        <h2>11. Cambios en esta política</h2>
+        <p>
+          Si la cambiamos, actualizaremos la fecha de arriba y, si el cambio es importante, te avisaremos por correo o
+          en la app antes de que se aplique.
+        </p>
       </section>
     </div>
   </article>
