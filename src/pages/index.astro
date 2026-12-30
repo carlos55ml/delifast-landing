@@ -265,5 +265,27 @@ const ventajas = [
         <FormularioContacto />
       </div>
     </div>
+
+    <!-- Soporte: secundario al formulario, para quien ya usa DeliFast -->
+    <div class="mx-auto mt-6 flex max-w-6xl flex-col gap-4 rounded-2xl bg-white p-6 ring-1 ring-neutro-borde sm:flex-row sm:items-start sm:gap-5 sm:p-8">
+      <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-marca-rojo/10 text-marca-rojo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" />
+        </svg>
+      </span>
+      <div>
+        <h3 class="font-display text-lg font-semibold text-neutro-texto">¿Ya usas DeliFast y necesitas ayuda?</h3>
+        <p class="mt-1.5 text-neutro-texto-secundario">
+          El formulario de arriba es para negocios que quieren empezar con DeliFast. Si ya lo usas, escribe a{" "}
+          <a href="mailto:soporte@delifast.es" class="font-semibold text-marca-rojo underline-offset-2 hover:underline">soporte@delifast.es</a>{" "}
+          para dudas o problemas con la app, el panel o DeliFast Print, con tu cuenta o con un pedido, o para ejercer
+          tus derechos sobre tus datos. Lo leo yo y te contesto lo antes posible.
+        </p>
+        <p class="mt-2 text-sm text-neutro-texto-secundario">
+          Guardamos estos correos hasta 12 meses desde el último mensaje.{" "}
+          <a href="/privacidad" class="font-medium text-marca-rojo underline-offset-2 hover:underline">Más en la política de privacidad</a>.
+        </p>
+      </div>
+    </div>
   </section>
 </Base>
