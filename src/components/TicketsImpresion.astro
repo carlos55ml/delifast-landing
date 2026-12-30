@@ -1,7 +1,7 @@
 ---
 /**
  * Los dos tickets que imprime DeliFast Print al aceptar un pedido, dibujados en HTML
- * (mismo contenido y orden que las plantillas COMPLETO y COCINA del agente).
+ * (mismo contenido y orden que las plantillas completa y parcial del agente).
  */
 const lineas = [
   { cantidad: 1, producto: "Menú DeliFast", importe: "9,90 €", cocina: true },
@@ -11,10 +11,10 @@ const lineas = [
 const nota = "Sin cebolla";
 ---
 
-<div class="relative mx-auto flex max-w-xl items-start justify-center gap-3 font-mono text-[0.6rem] leading-[1.35] text-neutro-texto sm:gap-6 sm:text-[0.8rem]" aria-label="Ejemplo de ticket completo y ticket de cocina">
+<div class="relative mx-auto flex max-w-xl items-start justify-center gap-3 font-mono text-[0.6rem] leading-[1.35] text-neutro-texto sm:gap-6 sm:text-[0.8rem]" aria-label="Ejemplo de ticket completo y ticket parcial">
   <!-- Ticket completo (mostrador / caja) -->
   <figure class="ticket w-[56%] -rotate-2 sm:w-64">
-    <figcaption class="etiqueta-ticket">Caja</figcaption>
+    <figcaption class="etiqueta-ticket">Completo</figcaption>
     <p class="text-center text-[1.15em] font-bold">Hamburguesería Pepe</p>
     <p class="text-center">C/ Sevilla 12, Osuna</p>
     <p class="text-center">Tel. 955 000 000</p>
@@ -47,14 +47,14 @@ const nota = "Sin cebolla";
     <p class="text-center">delifast.es</p>
   </figure>
 
-  <!-- Ticket de cocina -->
+  <!-- Ticket parcial (p. ej., para la cocina) -->
   <figure class="ticket mt-10 w-[44%] rotate-2 sm:w-52">
-    <figcaption class="etiqueta-ticket">Cocina</figcaption>
+    <figcaption class="etiqueta-ticket">Parcial</figcaption>
     <div class="flex items-baseline justify-between text-[1.35em] font-bold">
       <span>#1043</span><span>13:53</span>
     </div>
     <p class="font-bold">Entrega aprox. 14:20</p>
-    <p class="font-bold">COCINA · App</p>
+    <p class="font-bold">PARCIAL · App</p>
     <p class="separador-doble"></p>
     {
       lineas
