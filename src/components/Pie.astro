@@ -1,6 +1,8 @@
 ---
 import Logo from "./Logo.astro";
+const inicio = 2026; // año de lanzamiento de DeliFast
 const anio = new Date().getFullYear();
+const anios = anio > inicio ? `${inicio}–${anio}` : `${inicio}`;
 ---
 
 <footer class="bg-neutro-texto text-white/70">
@@ -17,6 +19,6 @@ const anio = new Date().getFullYear();
     </ul>
   </div>
   <div class="border-t border-white/10">
-    <p class="mx-auto max-w-6xl px-5 py-5 text-xs sm:px-8">© {anio} DeliFast · Carlos Morán</p>
+    <p class="mx-auto max-w-6xl px-5 py-5 text-xs sm:px-8">© {anios} DeliFast · Carlos Morán</p>
   </div>
 </footer>
